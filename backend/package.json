@@ -7,6 +7,7 @@
     "build": "tsc",
     "start": "node scripts/start-web.cjs",
     "start:web": "node scripts/start-web.cjs",
+    "start:hosted": "node scripts/start-web.cjs --hosted",
     "typecheck": "tsc --noEmit",
     "test": "node --test -r ts-node/register test/virtualSessions.test.cjs"
   },

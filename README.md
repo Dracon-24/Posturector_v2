@@ -35,3 +35,14 @@ The backend listens on loopback port 4300 and creates its SQLite file and spool 
 - `firmware/posture_belt/` contains the C++ reference used by the WebAssembly build and parity tests. The checked-in WebAssembly runs with a standard web build. Rebuilding it requires Emscripten.
 
 From `web/`, run `npm run test:imu` for signal checks. After building both packages, run `npm run test:session-browser` for the saved-session flow or set `POSE_STUDIO_HISTORY=1` for archived reports and History. The [verification guide](docs/web-release/README.md) lists the browser, controller, and replay checks.
+
+## Host the full application
+
+Railway and Render can build the root `Dockerfile` from GitHub. Deploy one replica and mount persistent storage, for example at `/data`. Set these service variables:
+
+- `PJT_I_WEB_DATA=/data` (use your actual volume mount path)
+- `POSTURECTOR_USERNAME` and `POSTURECTOR_PASSWORD` (choose a strong password and store it in the host's secret settings)
+
+Generate an HTTPS domain and use `/healthz` as the health check. The service uses the platform's `PORT` when supplied and defaults to 4300. If the host asks for a target port, use the same port the service listens on. SQLite and the pending-save spool share the volume. Hosted access uses one shared login and one shared History, so give credentials only to people you want to have save and delete access.
+
+For a non-Docker deployment, build both packages from the repository root and run `npm run start:hosted --prefix backend` with the same environment variables. The local `npm run start:web` and Vite commands above are still the development workflow.

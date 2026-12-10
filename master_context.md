@@ -14,3 +14,7 @@ This independent web project is derived from the [pinned PJT-I source snapshot](
 The mobile app, ESP32 connectivity tools, and earlier standalone evaluations belong to the original project. The remaining C++ source and native/browser fixtures are for rebuilding and verifying this web controller. Shared types and analytics retain their origin names to keep the recorded evidence format compatible.
 
 The [verification guide](docs/web-release/README.md) lists the web build, browser, and API checks.
+
+## Hosting
+
+Local development uses the loopback API and Vite proxy. Hosted mode serves the Vite build and virtual-session API from one origin, with a shared login and an explicit persistent data path. See [deployment settings](README.md#host-the-full-application).
