@@ -46,3 +46,14 @@ Railway and Render can build the root `Dockerfile` from GitHub. Deploy one repli
 Generate an HTTPS domain and use `/healthz` as the health check. The service uses the platform's `PORT` when supplied and defaults to 4300. If the host asks for a target port, use the same port the service listens on. SQLite and the pending-save spool share the volume. Hosted access uses one shared login and one shared History, so give credentials only to people you want to have save and delete access.
 
 For a non-Docker deployment, build both packages from the repository root and run `npm run start:hosted --prefix backend` with the same environment variables. The local `npm run start:web` and Vite commands above are still the development workflow.
+
+### Render Free
+
+Create a Blueprint in Render from this repository. The root `render.yaml`
+selects a Free Docker web service and uses `/healthz` for health checks. Enter
+`POSTURECTOR_PASSWORD` in the dashboard when prompted. The shared username is
+`posturector`.
+
+On Render Free, new session history uses temporary SQLite storage and is lost
+when the service idles, restarts, or redeploys. The six demo reports are bundled
+with the application. This deployment uses its own database.
