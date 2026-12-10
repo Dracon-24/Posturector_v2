@@ -1,0 +1,32 @@
+{
+  "name": "posture-belt-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:core": "node core/build.mjs",
+    "preview": "vite preview",
+    "test:interaction": "node tests/interaction.mjs",
+    "test:performance": "node tests/profile.mjs",
+    "test:imu": "node tests/virtual-imu.mjs",
+    "test:imu-browser": "node tests/imu-browser.mjs",
+    "test:controller-parity": "PJT_BROWSER_PARITY=1 node ../docs/web-baseline/reference/run.mjs",
+    "test:controller-browser": "node tests/controller-browser.mjs",
+    "test:session-browser": "node tests/session-browser.mjs",
+    "test:release-poses": "node tests/release-poses.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "0.187.0",
+    "playwright": "1.65.2",
+    "typescript": "~6.0.3",
+    "vite": "8.4.1"
+  }
+}

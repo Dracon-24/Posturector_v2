@@ -1,0 +1,180 @@
+{
+  "tested_poses": 918,
+  "maxima": {
+    "wrist_error_m": 0.007019376290295803,
+    "hip_base_motion_m": 0.0002154721222766458,
+    "sweep_vertex_step_m": 0.027263008858653758
+  },
+  "named_poses": {
+    "upright": {
+      "gravity_g": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "pitch_deg": 0.0,
+      "roll_deg": 0.0,
+      "normalized_inputs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wrist_error_mm": 0.0
+    },
+    "forward": {
+      "gravity_g": [
+        0.0,
+        0.970296,
+        -0.241922
+      ],
+      "pitch_deg": 14.0,
+      "roll_deg": 0.0,
+      "normalized_inputs": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "wrist_error_mm": 0.0
+    },
+    "backward": {
+      "gravity_g": [
+        0.0,
+        0.992546,
+        0.121869
+      ],
+      "pitch_deg": -7.0,
+      "roll_deg": 0.0,
+      "normalized_inputs": [
+        -1,
+        0,
+        -1,
+        0,
+        -1,
+        0
+      ],
+      "wrist_error_mm": 0.0
+    },
+    "left": {
+      "gravity_g": [
+        -0.173648,
+        0.984808,
+        -0.0
+      ],
+      "pitch_deg": 0.0,
+      "roll_deg": -10.0,
+      "normalized_inputs": [
+        0,
+        -1,
+        0,
+        -1,
+        0,
+        -1
+      ],
+      "wrist_error_mm": 0.003
+    },
+    "right": {
+      "gravity_g": [
+        0.173648,
+        0.984808,
+        -0.0
+      ],
+      "pitch_deg": 0.0,
+      "roll_deg": 10.0,
+      "normalized_inputs": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "wrist_error_mm": 0.003
+    },
+    "forward-left": {
+      "gravity_g": [
+        -0.122936,
+        0.977565,
+        -0.171036
+      ],
+      "pitch_deg": 9.9241,
+      "roll_deg": -7.0616,
+      "normalized_inputs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "wrist_error_mm": 0.0
+    },
+    "forward-right": {
+      "gravity_g": [
+        0.122936,
+        0.977565,
+        -0.171036
+      ],
+      "pitch_deg": 9.9241,
+      "roll_deg": 7.0616,
+      "normalized_inputs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wrist_error_mm": 0.0
+    },
+    "backward-left": {
+      "gravity_g": [
+        -0.123074,
+        0.988682,
+        0.085796
+      ],
+      "pitch_deg": -4.9596,
+      "roll_deg": -7.0696,
+      "normalized_inputs": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "wrist_error_mm": 6.878
+    },
+    "backward-right": {
+      "gravity_g": [
+        0.123074,
+        0.988682,
+        0.085796
+      ],
+      "pitch_deg": -4.9596,
+      "roll_deg": 7.0696,
+      "normalized_inputs": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "wrist_error_mm": 6.878
+    }
+  },
+  "spine_guide": {
+    "chest_tilt_end_motion_m": [
+      0.0,
+      0.02600669072668294
+    ],
+    "combined_pose_tip_gap_m": 0.0022116033787671187,
+    "thoracic_to_lumbar_depth_difference_m": 0.035495296120643616
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "units": "degrees",
+  "positivePitch": "forward",
+  "positiveRoll": "anatomical right",
+  "pivotOrder": ["pelvis", "lumbar", "chest"],
+  "rotationOrder": "Blender XYZ",
+  "rotationComposition": "neutralQuaternion * rollAboutLocalZ * pitchAboutLocalX",
+  "localAxes": { "pitch": "X", "roll": "Z" },
+  "limits": {
+    "pelvis": { "pitch": [-2, 5], "roll": [-3, 3] },
+    "lumbar": { "pitch": [-5, 9], "roll": [-7, 7] },
+    "chest": { "pitch": [-5, 8], "roll": [-7, 7] }
+  },
+  "combinedLimit": "Project normalized pitch and roll radially onto the unit disk only when their magnitude exceeds one, then scale each axis by its signed limit.",
+  "contacts": {
+    "hipBase": "seat_root",
+    "legAnchor": "seat_root",
+    "handPosition": "neutral wrist target on each thigh",
+    "handRotation": "neutral world rotation",
+    "wristTargets": ["wrist_target_L", "wrist_target_R"],
+    "elbowPoles": ["elbow_pole_L", "elbow_pole_R"]
+  },
+  "mount": {
+    "node": "belt_sensor_mount",
+    "parent": "lumbar",
+    "frame": "lumbar-upright-v2",
+    "neutralAxesInBlender": { "x": [1, 0, 0], "y": [0, 0, 1], "z": [0, -1, 0] },
+    "neutralAxesInGlb": { "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1] }
+  }
+}

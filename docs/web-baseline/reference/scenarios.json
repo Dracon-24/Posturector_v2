@@ -1,0 +1,10 @@
+{
+  "stepUs": 20000,
+  "cases": {
+    "stationary": { "segments": [[0, 0, 2000]] },
+    "signed-leans": { "segments": [[13, 0, 6400], [0, 0, 2900], [-13, 0, 6400], [0, 0, 2900], [0, 13, 6400], [0, 0, 2900], [0, -13, 6400], [0, 0, 2900]] },
+    "combined-recovery": { "segments": [[13, 13, 6500], [0, 13, 3500], [0, 0, 3500]] },
+    "missing-data": { "segments": [[13, 0, 6500], ["missing", 0, 400], [13, 0, 6500], ["missing", 0, 1240], [0, 0, 500]] },
+    "explicit-stop": { "demo": true, "segments": [[13, 13, 6500]] }
+  }
+}

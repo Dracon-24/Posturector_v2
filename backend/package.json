@@ -1,0 +1,28 @@
+{
+  "name": "posturector-backend",
+  "version": "1.0.0",
+  "description": "Local session storage for Posturector",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node scripts/start-web.cjs",
+    "start:web": "node scripts/start-web.cjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test -r ts-node/register test/virtualSessions.test.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
