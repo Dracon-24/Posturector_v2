@@ -7,9 +7,5 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /healthz
     envVars:
-      - key: PJT_I_WEB_DATA
-        value: /tmp/posturector-data
-      - key: POSTURECTOR_USERNAME
-        value: posturector
-      - key: POSTURECTOR_PASSWORD
-        sync: false
+      - key: POSTURECTOR_PUBLIC
+        value: "1"

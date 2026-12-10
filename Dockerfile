@@ -2,7 +2,8 @@ FROM node:26-bookworm-slim AS build
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY . .
-RUN npm ci --prefix web --include=dev && npm run build --prefix web \
+ARG POSTURECTOR_PUBLIC=0
+RUN npm ci --prefix web --include=dev && VITE_POSTURECTOR_PUBLIC="$POSTURECTOR_PUBLIC" npm run build --prefix web \
  && npm ci --prefix backend --include=dev && npm run build --prefix backend \
  && npm prune --prefix backend --omit=dev
 

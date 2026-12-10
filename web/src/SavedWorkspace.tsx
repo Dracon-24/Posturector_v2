@@ -7,7 +7,7 @@ import { dateLabel, groupHistoricalSessionsByDay, localDateKey, selectedDayAnaly
 import { HistoryChart, chartMinutes } from './ReportCharts';
 import { Panel, SystemDetails, Values, ViewPicker, duration, percent, seconds, words } from './ReportPanels';
 import { SessionReport } from './SessionReport';
-import { deleteSessions, getBackendStatus, getDemoSession, getSession, listSessions } from './sessionApi';
+import { browserHistory, deleteSessions, getBackendStatus, getDemoSession, getSession, listSessions } from './sessionApi';
 import type { VirtualSessionSelection } from '../../backend/src/hardware/virtualContract';
 import type { HardwareSample } from '../../backend/src/hardware/protocol';
 import { profileInfo, type ReplayReport, type ReplayReportMode } from './replay';
@@ -115,7 +115,7 @@ export function History({ active, latestId, onOpen, onDeleted }: {
   }
 
   return <div hidden={!active}>
-    <div className="page-heading report-heading"><h1>History</h1><p>Saved virtual IMU sessions on this backend.</p></div>
+    <div className="page-heading report-heading"><h1>History</h1><p>{browserHistory ? 'Saved virtual IMU sessions in this browser.' : 'Saved virtual IMU sessions on this backend.'}</p></div>
     <div className="report-toolbar">
       <ViewPicker label="History period" options={periods} current={period} select={value => { setPeriod(value); setPeriodKey(undefined); }} />
       <div className="report-actions">
@@ -245,8 +245,8 @@ export function Settings({ sample }: { sample: HardwareSample | null }) {
   return <><div className="page-heading report-heading"><h1>Settings</h1><p>Virtual input and browser session storage.</p></div>
     <div className="report-grid"><Panel title="Virtual controller"><SystemDetails sample={sample} /></Panel>
       <Panel title="Browser and storage"><Values rows={[
-        ['Session backend', backend], ['Storage', 'SQLite'], ['Browser network', navigator.onLine ? 'Online' : 'Offline'],
+        ['Session storage', backend], ['Storage', browserHistory ? 'This browser (IndexedDB)' : 'SQLite'], ['Browser network', navigator.onLine ? 'Online' : 'Offline'],
         ['Reduced motion', matchMedia('(prefers-reduced-motion: reduce)').matches ? 'On' : 'Off'],
-      ]} /><button className="monitor-button" type="button" onClick={() => setRetry(retry + 1)}>Check backend</button></Panel>
+      ]} /><button className="monitor-button" type="button" onClick={() => setRetry(retry + 1)}>Check storage</button></Panel>
     </div></>;
 }

@@ -47,13 +47,14 @@ Generate an HTTPS domain and use `/healthz` as the health check. The service use
 
 For a non-Docker deployment, build both packages from the repository root and run `npm run start:hosted --prefix backend` with the same environment variables. The local `npm run start:web` and Vite commands above are still the development workflow.
 
-### Render Free
+### Render Free public demo
 
-Create a Blueprint in Render from this repository. The root `render.yaml`
-selects a Free Docker web service and uses `/healthz` for health checks. Enter
-`POSTURECTOR_PASSWORD` in the dashboard when prompted. The shared username is
-`posturector`.
+The repository's Render Blueprint builds the public demo. Visitors open it
+without a login. The demo saves session History in IndexedDB in the current
+browser, so visitors have separate histories and clearing browser data removes
+those records. The six pre-saved reports are bundled in the app.
 
-On Render Free, new session history uses temporary SQLite storage and is lost
-when the service idles, restarts, or redeploys. The six demo reports are bundled
-with the application. This deployment uses its own database.
+For an equivalent public build outside Render, build the frontend with
+`VITE_POSTURECTOR_PUBLIC=1` and start the hosted backend with
+`POSTURECTOR_PUBLIC=1`. When using Docker, set `POSTURECTOR_PUBLIC=1` as both the
+build argument and the runtime environment variable.

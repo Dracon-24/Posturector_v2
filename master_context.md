@@ -18,3 +18,5 @@ The [verification guide](docs/web-release/README.md) lists the web build, browse
 ## Hosting
 
 Local development uses the loopback API and Vite proxy. Hosted mode serves the Vite build and virtual-session API from one origin, with a shared login and an explicit persistent data path. See [deployment settings](README.md#host-the-full-application).
+
+The public Render build stores session reports in each visitor’s browser and does not mount the shared virtual-session API.

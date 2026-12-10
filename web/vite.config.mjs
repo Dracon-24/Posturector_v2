@@ -25,7 +25,7 @@ export default defineConfig({
         fileURLToPath(new URL('./', import.meta.url)),
         fileURLToPath(new URL('../assets/seated-mannequin/', import.meta.url)),
         fileURLToPath(new URL('../processing/adaptiveThresholdConfig.ts', import.meta.url)),
-        ...['protocol', 'recording', 'virtualContract'].map(name => fileURLToPath(new URL(`../backend/src/hardware/${name}.ts`, import.meta.url))),
+        ...['protocol', 'recording', 'virtualContract', 'virtualRecording'].map(name => fileURLToPath(new URL(`../backend/src/hardware/${name}.ts`, import.meta.url))),
         ...['hardwareAnalytics', 'hardwareOrientation', 'historyGrouping', 'sessionAnalytics']
           .map(name => fileURLToPath(new URL(`../ui/${name}.ts`, import.meta.url))),
       ],
